@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EVMS - Editeur graphique Sirius
+Bundle-SymbolicName: evms.design;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Activator: evms.design.Activator
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime,
+ org.eclipse.sirius,
+ org.eclipse.sirius.common.acceleo.aql,
+ evms;bundle-version="1.0.0",
+ evms.edit;bundle-version="1.0.0"
+Bundle-ActivationPolicy: lazy
+Export-Package: evms.design
