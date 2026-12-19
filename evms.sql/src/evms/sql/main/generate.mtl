@@ -1,0 +1,82 @@
+[comment encoding = UTF-8 /]
+[comment
+  Generation du script SQL de la base EVMS a partir d'un modele .evms (Acceleo 3).
+  - les tables et colonnes sont deduites du metamodele (EClass, EAttribute, EReference) ;
+  - les lignes INSERT sont deduites des objets du modele ;
+  - les cles etrangeres sont ajoutees a la fin, ce qui evite tout probleme d'ordre.
+/]
+[module generate('http://www.example.org/evms', 'http://www.eclipse.org/emf/2002/Ecore')]
+
+[comment ---------- Requetes sur le metamodele ---------- /]
+
+[query public tables(s : SystemeEvenements) : Sequence(EClass) =
+	s.eClass().ePackage.eClassifiers->filter(EClass)->reject(c | c = s.eClass())->asSequence() /]
+
+[query public tableName(c : EClass) : String = invoke('evms.sql.services.SqlServices', 'tableName(org.eclipse.emf.ecore.EClass)', Sequence{c}) /]
+
+[query public columnName(f : EStructuralFeature) : String = invoke('evms.sql.services.SqlServices', 'columnName(org.eclipse.emf.ecore.EStructuralFeature)', Sequence{f}) /]
+
+[query public sqlType(a : EAttribute) : String = invoke('evms.sql.services.SqlServices', 'sqlType(org.eclipse.emf.ecore.EAttribute)', Sequence{a}) /]
+
+[query public sqlValue(o : EObject, f : EStructuralFeature) : String = invoke('evms.sql.services.SqlServices', 'sqlValue(org.eclipse.emf.ecore.EObject, org.eclipse.emf.ecore.EStructuralFeature)', Sequence{o, f}) /]
+
+[comment references simples (cote "1" de l'association) : elles deviennent des cles etrangeres /]
+[query public foreignKeys(c : EClass) : Sequence(EReference) =
+	c.eAllReferences->select(r | not r.many and not r.containment)->asSequence() /]
+
+[query public columns(c : EClass) : Sequence(EStructuralFeature) =
+	c.eAllAttributes->asSequence()->union(c.foreignKeys()) /]
+
+[query public instancesOf(s : SystemeEvenements, c : EClass) : Sequence(EObject) =
+	s.eAllContents()->select(o | o.eClass() = c)->asSequence() /]
+
+[comment ---------- Point d'entree ---------- /]
+
+[template public generateElement(s : SystemeEvenements)]
+[comment @main/]
+[file ('evms.sql', false, 'UTF-8')]
+-- ============================================================
+-- Base de donnees EVMS : [s.nom/]
+-- Script genere par Acceleo a partir du modele EVMS
+-- ============================================================
+
+DROP TABLE IF EXISTS [for (c : EClass | s.tables()->reverse()) separator(', ')][c.tableName()/][/for] CASCADE;
+
+[for (c : EClass | s.tables())]
+[c.createTable()/]
+
+[/for]
+-- ---------- Donnees ----------
+[for (c : EClass | s.tables())]
+[for (o : EObject | s.instancesOf(c))]
+INSERT INTO [c.tableName()/] ([for (f : EStructuralFeature | c.columns()) separator(', ')][f.columnName()/][/for]) VALUES ([for (f : EStructuralFeature | c.columns()) separator(', ')][o.sqlValue(f)/][/for]);
+[/for]
+[/for]
+
+-- ---------- Cles etrangeres ----------
+[for (c : EClass | s.tables())]
+[for (r : EReference | c.foreignKeys())]
+ALTER TABLE [c.tableName()/] ADD CONSTRAINT fk_[c.tableName()/]_[r.name.toLower()/] FOREIGN KEY ([r.columnName()/]) REFERENCES [r.eReferenceType.tableName()/](id);
+[/for]
+[/for]
+[/file]
+[/template]
+
+[template public createTable(c : EClass)]
+CREATE TABLE [c.tableName()/] (
+[for (f : EStructuralFeature | c.columns()) separator(',\n')]
+    [f.columnDefinition()/][/for][c.businessConstraints()/]
+);
+[/template]
+
+[template public columnDefinition(f : EStructuralFeature)]
+[if (f.oclIsKindOf(EAttribute))][f.columnName()/] [f.oclAsType(EAttribute).sqlType()/][if (f.oclAsType(EAttribute).iD or f.name = 'id')] PRIMARY KEY[/if][else][f.columnName()/] INTEGER[if (f.lowerBound > 0)] NOT NULL[/if][/if]
+[/template]
+
+[comment Contraintes metier du sujet EVMS (equivalent SQL des contraintes OCL) /]
+[template public businessConstraints(c : EClass)]
+[if (c.name = 'Evenement')],
+CONSTRAINT ck_evenement_dates CHECK (date_fin >= date_debut)[/if][if (c.name = 'Lieu')],
+CONSTRAINT ck_lieu_capacite CHECK (capacite > 0)[/if][if (c.name = 'Inscription')],
+CONSTRAINT uq_inscription UNIQUE (evenement_id, participant_id)[/if]
+[/template]
