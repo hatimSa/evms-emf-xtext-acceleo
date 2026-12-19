@@ -1,0 +1,22 @@
+# Fichiers compilés par Eclipse
+bin/
+*.class
+
+# Métadonnées du workspace Eclipse (le dépôt ne contient que les projets)
+.metadata/
+.recommenders/
+RemoteSystemsTempFiles/
+
+# Fichiers temporaires et journaux
+*.log
+*.tmp
+*.bak
+*~
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives
+*.zip
