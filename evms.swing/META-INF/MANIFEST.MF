@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: EVMS - Interface Swing
+Bundle-SymbolicName: evms.swing
+Bundle-Version: 1.0.0.qualifier
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Require-Bundle: evms,
+ org.eclipse.emf.ecore.xmi
+Export-Package: evms.swing
