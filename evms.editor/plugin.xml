@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated evms -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="evms.presentation.EvmsModelWizardID"
+            name="%_UI_EvmsModelWizard_label"
+            class="evms.presentation.EvmsModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/EvmsModelFile.gif">
+         <description>%_UI_EvmsModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated evms -->
+      <editor
+            id="evms.presentation.EvmsEditorID"
+            name="%_UI_EvmsEditor_label"
+            icon="icons/full/obj16/EvmsModelFile.gif"
+            extensions="evms"
+            class="evms.presentation.EvmsEditor"
+            contributorClass="evms.presentation.EvmsActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>
