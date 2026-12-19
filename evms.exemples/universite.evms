@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evms:SystemeEvenements xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:evms="http://www.example.org/evms" nom="FSA Agadir - Centre d'Excellence IT">
+  <enseignants id="1" nom="Alaoui" prenom="Karim" email="k.alaoui@uiz.ac.ma" evenements="201"/>
+  <enseignants id="2" nom="Bennani" prenom="Salma" email="s.bennani@uiz.ac.ma" evenements="202"/>
+  <enseignants id="407" nom="Ait Lahcen" prenom="Yassine" email="y.aitlahcen@uiz.ac.ma"/>
+  <lieux id="101" nom="Amphi A" adresse="Faculte des Sciences, Agadir" capacite="200" evenements="201"/>
+  <lieux id="102" nom="Salle TP 3" adresse="Centre d'Excellence IT, Agadir" capacite="30" evenements="202"/>
+  <lieux id="408" nom="Salle 3 Bloc C" adresse="Faculté des Sciences, Agadir" capacite="120"/>
+  <evenements id="201" titre="Conference IDM" description="Introduction a l'ingenierie dirigee par les modeles" dateDebut="2027-01-20T09:00:00.000+0000" dateFin="2027-01-20T12:00:00.000+0000" enseignant="1" inscriptions="401 402 403" lieu="101"/>
+  <evenements id="202" titre="Atelier Xtext" description="Creation d'un DSL avec Xtext" dateDebut="2027-01-27T14:00:00.000+0000" dateFin="2027-01-27T17:00:00.000+0000" enseignant="2" inscriptions="404 405 409" lieu="102"/>
+  <participants id="301" nom="Tazi" prenom="Yassine" email="y.tazi@etu.uiz.ac.ma" inscriptions="401 404"/>
+  <participants id="302" nom="Idrissi" prenom="Nora" email="n.idrissi@etu.uiz.ac.ma" inscriptions="402"/>
+  <participants id="303" nom="Ouali" prenom="Amine" email="a.ouali@etu.uiz.ac.ma" inscriptions="403 405"/>
+  <participants id="406" nom="Salhi" prenom="Hatim" email="h.salhi@edu.uiz.ac.ma" inscriptions="409"/>
+  <participants id="410" nom="Imane" prenom="Imane" email="i.imane@edu.uiz.ac.ma"/>
+  <inscriptions id="401" dateInscription="2027-01-05T10:00:00.000+0000" statut="CONFIRMEE" evenement="201" participant="301"/>
+  <inscriptions id="402" dateInscription="2027-01-05T10:00:00.000+0000" statut="CONFIRMEE" evenement="201" participant="302"/>
+  <inscriptions id="403" dateInscription="2027-01-05T10:00:00.000+0000" statut="EN_ATTENTE" evenement="201" participant="303"/>
+  <inscriptions id="404" dateInscription="2027-01-05T10:00:00.000+0000" statut="CONFIRMEE" evenement="202" participant="301"/>
+  <inscriptions id="405" dateInscription="2027-01-05T10:00:00.000+0000" statut="ANNULEE" evenement="202" participant="303"/>
+  <inscriptions id="409" dateInscription="2026-12-19T00:02:00.000+0000" statut="CONFIRMEE" evenement="202" participant="406"/>
+</evms:SystemeEvenements>

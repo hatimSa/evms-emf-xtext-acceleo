@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewpoint:DAnalysis xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" uid="_evmsExemplesAnalysis0001" selectedViews="_evmsExemplesView0001" version="15.4.1.202403191723">
+  <semanticResources>universite.evms</semanticResources>
+  <ownedViews xmi:type="viewpoint:DView" uid="_evmsExemplesView0001">
+    <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/evms.design/description/evms.odesign#//@ownedViewpoints[name='EvmsViewpoint']"/>
+  </ownedViews>
+</viewpoint:DAnalysis>

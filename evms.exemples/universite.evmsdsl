@@ -1,0 +1,35 @@
+systeme "FSA Agadir - Centre d'Excellence IT" {
+
+	enseignant 1 { nom "Alaoui" prenom "Karim" email "k.alaoui@uiz.ac.ma" }
+	enseignant 2 { nom "Bennani" prenom "Salma" email "s.bennani@uiz.ac.ma" }
+
+	lieu 101 { nom "Amphi A" adresse "Faculte des Sciences, Agadir" capacite 200 }
+	lieu 102 { nom "Salle TP 3" adresse "Centre d'Excellence IT, Agadir" capacite 30 }
+
+	participant 301 { nom "Tazi" prenom "Yassine" email "y.tazi@etu.uiz.ac.ma" }
+	participant 302 { nom "Idrissi" prenom "Nora" email "n.idrissi@etu.uiz.ac.ma" }
+	participant 303 { nom "Ouali" prenom "Amine" email "a.ouali@etu.uiz.ac.ma" }
+
+	evenement 201 {
+		titre "Conference IDM"
+		description "Introduction a l'ingenierie dirigee par les modeles"
+		debut "2027-01-20 09:00"
+		fin "2027-01-20 12:00"
+		enseignant 1
+		lieu 101
+	}
+	evenement 202 {
+		titre "Atelier Xtext"
+		description "Creation d'un DSL avec Xtext"
+		debut "2027-01-27 14:00"
+		fin "2027-01-27 17:00"
+		enseignant 2
+		lieu 102
+	}
+
+	inscription 401 { participant 301 evenement 201 date "2027-01-05 10:00" statut "CONFIRMEE" }
+	inscription 402 { participant 302 evenement 201 date "2027-01-05 10:00" statut "CONFIRMEE" }
+	inscription 403 { participant 303 evenement 201 date "2027-01-05 10:00" statut "EN_ATTENTE" }
+	inscription 404 { participant 301 evenement 202 date "2027-01-05 10:00" statut "CONFIRMEE" }
+	inscription 405 { participant 303 evenement 202 date "2027-01-05 10:00" statut "ANNULEE" }
+}
