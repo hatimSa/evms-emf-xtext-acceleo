@@ -1,0 +1,65 @@
+// DSL textuel pour decrire un systeme d'evenements EVMS.
+// La grammaire reutilise le metamodele Ecore existant (http://www.example.org/evms) :
+// un fichier .evmsdsl produit donc directement une instance de SystemeEvenements.
+grammar evms.dsl.EvmsDsl with org.eclipse.xtext.common.Terminals
+
+import "http://www.example.org/evms"
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+SystemeEvenements returns SystemeEvenements:
+	{SystemeEvenements}
+	'systeme' nom=STRING '{'
+		( enseignants+=Enseignant
+		| lieux+=Lieu
+		| participants+=Participant
+		| evenements+=Evenement
+		| inscriptions+=Inscription
+		)*
+	'}';
+
+Enseignant returns Enseignant:
+	'enseignant' id=INT '{'
+		'nom' nom=STRING
+		'prenom' prenom=STRING
+		('email' email=STRING)?
+	'}';
+
+Lieu returns Lieu:
+	'lieu' id=INT '{'
+		'nom' nom=STRING
+		('adresse' adresse=STRING)?
+		'capacite' capacite=INT
+	'}';
+
+Participant returns Participant:
+	'participant' id=INT '{'
+		'nom' nom=STRING
+		'prenom' prenom=STRING
+		('email' email=STRING)?
+	'}';
+
+Evenement returns Evenement:
+	'evenement' id=INT '{'
+		'titre' titre=STRING
+		('description' description=STRING)?
+		'debut' dateDebut=DATE
+		'fin' dateFin=DATE
+		'enseignant' enseignant=[Enseignant|REF_ID]
+		'lieu' lieu=[Lieu|REF_ID]
+	'}';
+
+Inscription returns Inscription:
+	'inscription' id=INT '{'
+		'participant' participant=[Participant|REF_ID]
+		'evenement' evenement=[Evenement|REF_ID]
+		('date' dateInscription=DATE)?
+		('statut' statut=STRING)?
+	'}';
+
+// Les objets sont references par leur id (ex : enseignant 1)
+REF_ID returns ecore::EString:
+	INT;
+
+// Date au format "aaaa-mm-jj hh:mm" (ex : "2027-01-20 09:00")
+DATE returns ecore::EDate:
+	STRING;

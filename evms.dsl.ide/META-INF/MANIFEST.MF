@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: evms.dsl.ide
+Bundle-SymbolicName: evms.dsl.ide
+Bundle-Version: 1.0.0.qualifier
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Bundle-ActivationPolicy: lazy
+Export-Package: evms.dsl.ide.contentassist.antlr,
+ evms.dsl.ide.contentassist.antlr.internal
+Require-Bundle: evms.dsl,
+ org.eclipse.xtext.ide,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Automatic-Module-Name: evms.dsl.ide
